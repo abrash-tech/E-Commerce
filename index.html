@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase - Modern E-commerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { brand: '#4F46E5' }}}}
+  </script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- NAVBAR -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-brand">ShopEase</h1>
+      <nav class="hidden md:flex gap-6 font-medium">
+        <a href="#" class="hover:text-brand">Home</a>
+        <a href="#products" class="hover:text-brand">Shop</a>
+        <a href="#" class="hover:text-brand">About</a>
+      </nav>
+      <div class="flex gap-4 items-center">
+        <button onclick="toggleCart()" class="relative">
+          🛒
+          <span id="cart-count" class="absolute -top-2 -right-2 bg-brand text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="bg-gradient-to-r from-brand to-indigo-500 text-white">
+    <div class="max-w-7xl mx-auto px-4 py-20 text-center">
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">New Arrivals This Week</h2>
+      <p class="text-lg mb-8">Shop the latest trends. Free shipping on orders over $50</p>
+      <a href="#products" class="bg-white text-brand px-8 py-3 rounded-full font-bold hover:scale-105 transition">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS GRID -->
+  <section id="products" class="max-w-7xl mx-auto px-4 py-16">
+    <h3 class="text-3xl font-bold text-center mb-12">Featured Products</h3>
+    <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      
+      <!-- Product Card Template - Duplicate this -->
+      <div class="bg-white rounded-2xl shadow hover:shadow-lg transition p-4">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" class="rounded-xl mb-4 w-full h-48 object-cover">
+        <h4 class="font-semibold text-lg">Classic Watch</h4>
+        <p class="text-gray-500 text-sm mb-2">Premium stainless steel</p>
+        <div class="flex justify-between items-center">
+          <span class="text-xl font-bold text-brand">$129.00</span>
+          <button onclick="addToCart('Classic Watch', 129)" class="bg-brand text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">Add</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow hover:shadow-lg transition p-4">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" class="rounded-xl mb-4 w-full h-48 object-cover">
+        <h4 class="font-semibold text-lg">Running Sneakers</h4>
+        <p class="text-gray-500 text-sm mb-2">Lightweight & comfortable</p>
+        <div class="flex justify-between items-center">
+          <span class="text-xl font-bold text-brand">$89.00</span>
+          <button onclick="addToCart('Running Sneakers', 89)" class="bg-brand text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">Add</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow hover:shadow-lg transition p-4">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" class="rounded-xl mb-4 w-full h-48 object-cover">
+        <h4 class="font-semibold text-lg">Wireless Headphones</h4>
+        <p class="text-gray-500 text-sm mb-2">Noise cancelling</p>
+        <div class="flex justify-between items-center">
+          <span class="text-xl font-bold text-brand">$199.00</span>
+          <button onclick="addToCart('Wireless Headphones', 199)" class="bg-brand text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">Add</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow hover:shadow-lg transition p-4">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77aa6f?w=500" class="rounded-xl mb-4 w-full h-48 object-cover">
+        <h4 class="font-semibold text-lg">Camera Lens</h4>
+        <p class="text-gray-500 text-sm mb-2">50mm f/1.8 Prime</p>
+        <div class="flex justify-between items-center">
+          <span class="text-xl font-bold text-brand">$249.00</span>
+          <button onclick="addToCart('Camera Lens', 249)" class="bg-brand text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">
